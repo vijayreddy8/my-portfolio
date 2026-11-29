@@ -50,6 +50,53 @@
     }
   };
 
+
+  /* ---------- tool detail data (drawn only from my real projects) ---------- */
+  const tools = {
+    aws: { title: 'AWS', subtitle: 'The cloud platform behind both of my EKS projects.',
+      tags: ['EKS', 'ECR', 'EBS', 'EFS', 'IAM', 'Elastic Load Balancer'],
+      stats: [['2', 'EKS projects'], ['5', 'AWS services used'], ['2', 'public load balancers']],
+      did: ['Ran both applications on AWS EKS using a managed node group.', 'Stored the e-commerce Docker image in Amazon ECR.', 'Used EBS for MySQL storage and EFS (RWX) for ERPNext sites and logs.', 'Set up an IAM role for the EBS CSI add-on through EKS Pod Identity.'],
+      impact: ['ERPNext and the e-commerce store are reachable publicly through AWS load balancers.', 'Database and application data live on EBS / EFS-backed volumes, separate from the pods.', 'Verified the live apps and cluster with real screenshots (see Proof).'],
+      learned: ['A PVC stays Pending until the storage driver and its IAM permissions are ready.', 'How ECR, EKS, IAM and storage connect end to end.', 'Reading the AWS console and CloudShell to confirm what is actually running.'] },
+    docker: { title: 'Docker', subtitle: 'Packaging applications so they run the same everywhere.',
+      tags: ['Images', 'Containers', 'Registries', 'Amazon ECR', 'Tags'],
+      stats: [['2', 'containerized apps'], ['1', 'image registry (ECR)'], ['CI', 'unique tags per build']],
+      did: ['Built and tagged the e-commerce application image.', 'Pushed images to Amazon ECR for deployment to EKS.', 'Worked with the containerized ERPNext / Frappe workloads.', 'Iterated on unique image tags inside the CI/CD workflow.'],
+      impact: ['Both applications deploy from container images, not hand-installed servers.', 'Each release can be traced to its own image tag.'],
+      learned: ['Registry authentication problems are common in CI and need careful debugging.', 'Why unique tags matter so Kubernetes actually pulls the new image.', 'How images move from build to registry to cluster.'] },
+    k8s: { title: 'Kubernetes', subtitle: 'Where I did most of my troubleshooting and learning.',
+      tags: ['Deployments', 'Services', 'PVCs', 'ConfigMap', 'Secret', 'Namespaces', 'Helm', 'LoadBalancer'],
+      stats: [['2', 'clusters worked on'], ['2', 'ERPNext backend replicas'], ['4', 'issues debugged']],
+      did: ['Wrote manifests for Deployments, Services, ConfigMap, Secret and PVCs.', 'Ran ERPNext in its own namespace: frontend, two backend replicas, MariaDB and Redis.', 'Exposed apps with LoadBalancer Services.', 'Installed kube-prometheus-stack with Helm and tuned resource requests / limits.'],
+      impact: ['Applications roll out cleanly and stay reachable.', 'Fixed a Service targetPort mismatch (8080), a Pending PVC, a YAML configuration error and backend HTTP 500s.'],
+      learned: ['How Services, ports and pods line up, and why a wrong targetPort breaks traffic.', 'Reading events, logs and describe output to find the real cause.', 'Persistent volumes and rollout behaviour in practice.'] },
+    jenkins: { title: 'Jenkins', subtitle: 'CI/CD practice from my DevOps internship.',
+      tags: ['Pipelines', 'CI/CD', 'Elevate Labs'],
+      stats: [['Sep–Nov 2025', 'internship period'], ['Best', 'Performer recognition']],
+      did: ['Practised setting up CI/CD pipelines during my internship at Elevate Labs.', 'Worked alongside Docker, GitHub and Linux as part of the pipeline flow.'],
+      impact: ['Completed the internship and was recognised as Best Performer.', 'Earned the DevOps Internship Certificate (Nov 2025).'],
+      learned: ['The build, containerize and deploy stages of a pipeline.', 'How a CI server fits with source control and containers.'] },
+    gha: { title: 'GitHub Actions', subtitle: 'Automating build and deployment to EKS.',
+      tags: ['Workflows', 'GitHub OIDC', 'ECR', 'EKS'],
+      stats: [['1', 'EKS deployment workflow'], ['OIDC', 'keyless AWS access'], ['✓', 'successful runs verified']],
+      did: ['Built a workflow that deploys the e-commerce app to EKS.', 'Used GitHub OIDC to authenticate with AWS.', 'Verified successful workflow runs in the Actions tab.'],
+      impact: ['A push to main can build, containerize and deploy without manual steps.', 'Workflow success is visible in the proof screenshots.'],
+      learned: ['Registry authentication and image tagging inside a pipeline.', 'Why short-lived OIDC credentials beat stored keys.', 'Debugging failed runs step by step.'] },
+    tf: { title: 'Terraform', subtitle: 'Infrastructure as Code fundamentals.',
+      tags: ['IaC', 'Declarative', 'Elevate Labs'],
+      stats: [['Sep–Nov 2025', 'internship period'], ['IaC', 'fundamentals practised']],
+      did: ['Practised Infrastructure as Code fundamentals during my internship.', 'Used it alongside AWS, Docker and Linux exercises.'],
+      impact: ['Foundation for describing cloud infrastructure in code instead of clicking in a console.'],
+      learned: ['Declarative infrastructure and repeatable environments.', 'This is the area I am deepening next.'] },
+    linux: { title: 'Linux', subtitle: 'The daily working environment under every project.',
+      tags: ['CLI', 'Shell', 'Troubleshooting', 'CloudShell', 'kubectl'],
+      stats: [['2', 'projects run from the CLI'], ['Daily', 'command-line use']],
+      did: ['Ran deployments and checks from the command line and AWS CloudShell.', 'Used kubectl and logs to investigate failures.', 'Worked with Linux during my DevOps internship.'],
+      impact: ['Comfortable diagnosing problems directly on the system instead of guessing.'],
+      learned: ['Reading logs and status output carefully before changing anything.', 'Shell basics that make every other tool easier.'] }
+  };
+
   /* ---------- nav / progress ---------- */
   const nav = $('#nav'), bar = $('#progress');
   const onScroll = () => {
@@ -110,6 +157,26 @@
   }
   const wait = ms => new Promise(r => setTimeout(r, ms));
   setTimeout(runTerm, 900);
+
+
+  /* ---------- hero code-rain ---------- */
+  (function rain() {
+    const c = $('#rain'); if (!c || reduce) return; const x = c.getContext('2d');
+    const dpr = Math.min(devicePixelRatio || 1, 2), toks = ['kubectl', 'docker', 'apply', 'EKS', 'ECR', 'helm', 'push', 'build', 'deploy', 'pod', 'yaml', 'CI/CD', 'git', 'aws', 'terraform', 'grafana', '0', '1'];
+    let w, h, cols = [], vis = true;
+    const size = () => { w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Array.from({ length: Math.floor(w / 70) }, (_, i) => ({ x: i * 70 + 20, y: Math.random() * -h, v: .6 + Math.random() * 1.2, t: toks[(Math.random() * toks.length) | 0] })); };
+    size(); addEventListener('resize', size);
+    new IntersectionObserver(e => vis = e[0].isIntersecting).observe(c);
+    (function loop() {
+      requestAnimationFrame(loop); if (!vis) return;
+      x.clearRect(0, 0, w, h); x.font = '12px JetBrains Mono, monospace';
+      for (const k of cols) {
+        k.y += k.v; if (k.y > h + 40) { k.y = -20; k.t = toks[(Math.random() * toks.length) | 0]; k.v = .6 + Math.random() * 1.2; }
+        for (let i = 0; i < 9; i++) { x.fillStyle = `rgba(52,229,176,${(1 - i / 9) * .5})`; x.fillText(i === 0 ? k.t : '·', k.x, k.y - i * 16); }
+      }
+    })();
+  })();
 
   /* ---------- network canvas ---------- */
   (function net() {
@@ -253,11 +320,8 @@
   /* ---------- project modal ---------- */
   const modal = $('#modal'), panel = $('#modalPanel');
   function openProject(key, ev) {
-    const p = projects[key], r = ev ? { x: ev.clientX, y: ev.clientY } : { x: innerWidth / 2, y: innerHeight / 2 };
-    panel.style.setProperty('--ox', (r.x - innerWidth * .03) / (innerWidth * .94) * 100 + '%');
-    panel.style.setProperty('--oy', (r.y - innerHeight * .03) / (innerHeight * .94) * 100 + '%');
-    let i = 0;
-    panel.innerHTML = `
+    const p = projects[key]; let i = 0;
+    showModal(`
       <button class="m-close" aria-label="Close">×</button>
       <div class="m-head"><div class="m-chips">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
         <h3>${p.title}</h3><p>${p.subtitle}</p></div>
@@ -267,12 +331,33 @@
         <div class="m-box"><h4>Challenges & troubleshooting</h4><ul>${p.challenges.map(x => `<li>${x}</li>`).join('')}</ul></div>
       </div>
       <p class="m-sec-title">Proof</p>
-      <div class="m-gal">${p.images.map(s => `<img src="${s}" alt="${p.title} proof" loading="lazy">`).join('')}</div>`;
-    panel.scrollTop = 0;
+      <div class="m-gal">${p.images.map(s => `<img src="${s}" alt="${p.title} proof" loading="lazy">`).join('')}</div>`, ev);
+  }
+  function showModal(html, ev) {
+    const r = ev && ev.clientX != null ? { x: ev.clientX, y: ev.clientY } : { x: innerWidth / 2, y: innerHeight / 2 };
+    panel.style.setProperty('--ox', (r.x - innerWidth * .03) / (innerWidth * .94) * 100 + '%');
+    panel.style.setProperty('--oy', (r.y - innerHeight * .03) / (innerHeight * .94) * 100 + '%');
+    panel.innerHTML = html; panel.scrollTop = 0;
     modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
     $('.m-close', panel).addEventListener('click', closeProject);
     $$('.m-gal img', panel).forEach(im => im.addEventListener('click', () => openLb(im.src)));
   }
+  function openTool(key, ev) {
+    const t = tools[key], li = a => a.map(x => `<li>${x}</li>`).join('');
+    showModal(`
+      <button class="m-close" aria-label="Close">×</button>
+      <div class="m-head"><div class="m-chips">${t.tags.map(x => `<span>${x}</span>`).join('')}</div><h3>${t.title}</h3><p>${t.subtitle}</p></div>
+      <div class="m-stats">${t.stats.map(([n, l]) => `<div class="m-stat"><b>${n}</b><small>${l}</small></div>`).join('')}</div>
+      <div class="m-cols three">
+        <div class="m-box"><h4>What I did</h4><ul>${li(t.did)}</ul></div>
+        <div class="m-box"><h4>Impact</h4><ul>${li(t.impact)}</ul></div>
+        <div class="m-box"><h4>What I learned</h4><ul>${li(t.learned)}</ul></div>
+      </div>`, ev);
+  }
+  $$('.cell[data-tool]').forEach(c => {
+    c.addEventListener('click', e => openTool(c.dataset.tool, e));
+    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTool(c.dataset.tool); } });
+  });
   function closeProject() { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
   $$('.proj').forEach(c => {
     c.addEventListener('click', e => openProject(c.dataset.project, e));

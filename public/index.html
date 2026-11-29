@@ -21,7 +21,7 @@
 <div class="cursor-glow" id="cursorGlow"></div>
 
 <header class="nav" id="nav">
-  <a href="#home" class="brand"><span class="brand-mark">VS</span><span class="brand-name">Vijay Simha Reddy</span></a>
+  <a href="#home" class="brand"><span class="brand-mark">VS</span><span class="brand-text"><b>Vijay Simha Reddy</b><small>DevOps &amp; Cloud Engineer</small></span></a>
   <nav class="nav-links" id="navLinks">
     <a href="#about">About</a>
     <a href="#stack">Stack</a>
@@ -37,6 +37,8 @@
 <main>
 <!-- HERO -->
 <section class="hero" id="home">
+  <canvas id="rain"></canvas>
+  <div class="floor"></div>
   <canvas id="net"></canvas>
   <div class="aurora"><i></i><i></i><i></i></div>
   <div class="wrap hero-grid">
@@ -114,15 +116,15 @@
   <div class="wrap">
     <div class="eyebrow"><b>02</b> / Tech stack</div>
     <h2 class="h2">Tools I've worked with.</h2>
-    <p class="lead">Practical exposure so far — continuously learning deeper.</p>
+    <p class="lead">Practical exposure so far — click any tool to see what I did with it.</p>
     <div class="bento" id="bento">
-      <article class="cell c-lg flip"><span class="ico">☁</span><h3>AWS</h3><p>EKS · ECR · EBS · EFS · IAM</p><div class="bar"><i style="--w:82%"></i></div></article>
-      <article class="cell flip"><span class="ico">◈</span><h3>Docker</h3><p>Images · Containers · Registries</p><div class="bar"><i style="--w:85%"></i></div></article>
-      <article class="cell flip"><span class="ico">⎈</span><h3>Kubernetes</h3><p>Deployments · Services · PVCs</p><div class="bar"><i style="--w:80%"></i></div></article>
-      <article class="cell flip"><span class="ico">J</span><h3>Jenkins</h3><p>CI/CD practice</p><div class="bar"><i style="--w:65%"></i></div></article>
-      <article class="cell flip"><span class="ico">◉</span><h3>GitHub Actions</h3><p>Build · Deploy · Automation</p><div class="bar"><i style="--w:78%"></i></div></article>
-      <article class="cell flip"><span class="ico">TF</span><h3>Terraform</h3><p>IaC fundamentals</p><div class="bar"><i style="--w:60%"></i></div></article>
-      <article class="cell c-lg flip"><span class="ico">$_</span><h3>Linux</h3><p>CLI · troubleshooting · shell</p><div class="bar"><i style="--w:80%"></i></div></article>
+      <article data-tool="aws" tabindex="0" role="button" class="cell c-lg flip"><span class="ico">☁</span><h3>AWS</h3><p>EKS · ECR · EBS · EFS · IAM</p><div class="cell-foot"><span class="uses">2 projects</span><span class="more">Details →</span></div></article>
+      <article data-tool="docker" tabindex="0" role="button" class="cell flip"><span class="ico">◈</span><h3>Docker</h3><p>Images · Containers · Registries</p><div class="cell-foot"><span class="uses">2 projects</span><span class="more">Details →</span></div></article>
+      <article data-tool="k8s" tabindex="0" role="button" class="cell flip"><span class="ico">⎈</span><h3>Kubernetes</h3><p>Deployments · Services · PVCs</p><div class="cell-foot"><span class="uses">2 projects</span><span class="more">Details →</span></div></article>
+      <article data-tool="jenkins" tabindex="0" role="button" class="cell flip"><span class="ico">J</span><h3>Jenkins</h3><p>CI/CD practice</p><div class="cell-foot"><span class="uses">Internship</span><span class="more">Details →</span></div></article>
+      <article data-tool="gha" tabindex="0" role="button" class="cell flip"><span class="ico">◉</span><h3>GitHub Actions</h3><p>Build · Deploy · Automation</p><div class="cell-foot"><span class="uses">1 project</span><span class="more">Details →</span></div></article>
+      <article data-tool="tf" tabindex="0" role="button" class="cell flip"><span class="ico">TF</span><h3>Terraform</h3><p>IaC fundamentals</p><div class="cell-foot"><span class="uses">Internship</span><span class="more">Details →</span></div></article>
+      <article data-tool="linux" tabindex="0" role="button" class="cell c-lg flip"><span class="ico">$_</span><h3>Linux</h3><p>CLI · troubleshooting · shell</p><div class="cell-foot"><span class="uses">All projects</span><span class="more">Details →</span></div></article>
     </div>
   </div>
 </section>
