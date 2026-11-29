@@ -1,1485 +1,317 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <meta
-    name="description"
-    content="Vijay Simha Reddy — DevOps & Cloud Engineer portfolio featuring AWS, Kubernetes, Docker, CI/CD and cloud projects."
-  />
-
-  <title>Vijay Simha Reddy | DevOps & Cloud Engineer</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
-    rel="stylesheet"
-  >
-
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vijay Simha Reddy — DevOps & Cloud Engineer</title>
+<meta name="description" content="Vijay Simha Reddy — DevOps & Cloud Engineer. AWS EKS, Kubernetes, Docker, CI/CD, Terraform and observability. Real projects, real deployments.">
+<meta name="theme-color" content="#05060a">
+<meta property="og:title" content="Vijay Simha Reddy — DevOps & Cloud Engineer">
+<meta property="og:description" content="AWS EKS · Kubernetes · Docker · CI/CD · Prometheus & Grafana. Built, broken, understood, improved.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305060a'/%3E%3Ctext x='32' y='42' font-size='28' font-family='monospace' font-weight='700' text-anchor='middle' fill='%2334e5b0'%3EVS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
+<div class="progress" id="progress"></div>
+<div class="grain"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
 
-  <!-- ================= BACKGROUND ================= -->
-
-  <div class="cursor-dot"></div>
-  <div class="cursor-ring"></div>
-
-  <div class="noise"></div>
-
-  <div class="orb orb-a"></div>
-  <div class="orb orb-b"></div>
-  <div class="orb orb-c"></div>
-
-
-  <!-- ================= NAVBAR ================= -->
-
-  <nav class="nav glass">
-
-    <a class="brand" href="#home">
-
-      <span class="brand-mark">VS</span>
-
-      <span class="brand-copy">
-
-        <strong>Vijay Simha Reddy</strong>
-
-        <small>DevOps &amp; Cloud Engineer</small>
-
-      </span>
-
-    </a>
-
-
-    <button
-      class="nav-toggle"
-      aria-label="Open navigation menu"
-      type="button"
-    >
-      ☰
-    </button>
-
-
-    <div class="nav-links">
-
-      <a href="#about">About</a>
-
-      <a href="#stack">Stack</a>
-
-      <a href="#projects">Projects</a>
-
-      <a href="#experience">Experience</a>
-
-      <a href="#contact">Contact</a>
-
-    </div>
-
-
-    <a
-      class="resume-btn"
-      href="Vijay_Simha_Reddy_Resume.pdf"
-      download
-    >
-      Download Resume ↗
-    </a>
-
+<header class="nav" id="nav">
+  <a href="#home" class="brand"><span class="brand-mark">VS</span><span class="brand-name">Vijay Simha Reddy</span></a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#stack">Stack</a>
+    <a href="#projects">Projects</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#experience">Experience</a>
+    <a href="#proof">Proof</a>
+    <a href="#contact" class="nav-cta">Let's talk</a>
   </nav>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span></button>
+</header>
 
-
-
-  <!-- ================= MAIN ================= -->
-
-  <main id="home">
-
-
-    <!-- ================= HERO ================= -->
-
-    <section class="hero section-grid">
-
-      <div class="hero-copy reveal">
-
-        <div class="eyebrow">
-
-          <span class="pulse"></span>
-
-          Open to DevOps / Cloud opportunities
-
-        </div>
-
-
-        <h1>
-
-          Building
-
-          <span class="gradient-text">
-            cloud systems
-          </span>
-
-          that actually work.
-
-        </h1>
-
-
-        <p class="hero-lead">
-
-          I'm
-          <strong>Vijay Simha Reddy</strong>,
-
-          a B.Tech Computer Science &amp; Engineering graduate
-          focused on DevOps, AWS, Kubernetes, Docker and CI/CD —
-          learning by building, deploying and troubleshooting
-          real projects.
-
-        </p>
-
-
-        <div class="hero-actions">
-
-          <a
-            class="btn primary"
-            href="#projects"
-          >
-            Explore my work
-            <span>↓</span>
-          </a>
-
-
-          <a
-            class="btn ghost"
-            href="#contact"
-          >
-            Let's connect
-          </a>
-
-        </div>
-
-
-        <div class="hero-meta">
-
-          <span>📍 India</span>
-
-          <span>🎓 B.Tech CSE · 2026</span>
-
-          <span>⚡ DevOps &amp; Cloud</span>
-
-        </div>
-
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <canvas id="net"></canvas>
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="pill"><span class="dot"></span> Open to DevOps / Cloud opportunities</div>
+      <h1 class="hero-title" id="heroTitle">
+        <span class="line"><span class="w">Building</span></span>
+        <span class="line"><span class="w grad">cloud</span> <span class="w grad">systems</span></span>
+        <span class="line"><span class="w">that</span> <span class="w">actually</span> <span class="w">work.</span></span>
+      </h1>
+      <p class="hero-sub">I'm <b>Vijay Simha Reddy</b> — a B.Tech CSE graduate focused on <span class="swap" id="swap">AWS</span>. Learning by building, deploying and troubleshooting real projects.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary magnetic"><span>Explore my work</span><svg viewBox="0 0 24 24"><path d="M12 5v14m0 0l-6-6m6 6l6-6"/></svg></a>
+        <a href="#contact" class="btn btn-ghost magnetic"><span>Let's connect</span></a>
       </div>
-
-
-
-      <!-- HERO TERMINAL -->
-
-      <div class="hero-visual reveal delay-1">
-
-        <div class="terminal glass">
-
-          <div class="terminal-top">
-
-            <span class="win red"></span>
-            <span class="win yellow"></span>
-            <span class="win green"></span>
-
-            <span class="terminal-title">
-              ~/vijay/devops
-            </span>
-
-          </div>
-
-
-          <div class="terminal-body">
-
-            <div>
-              <span class="prompt">$</span>
-              kubectl get pods -A
-            </div>
-
-            <div class="muted">
-              NAMESPACE&nbsp;&nbsp;&nbsp;&nbsp; STATUS
-            </div>
-
-            <div>
-              <span class="ok">✓</span>
-              erpnext&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Running
-            </div>
-
-            <div>
-              <span class="ok">✓</span>
-              monitoring&nbsp;&nbsp;&nbsp;&nbsp; Running
-            </div>
-
-            <div>
-              <span class="ok">✓</span>
-              ecommerce&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Running
-            </div>
-
-            <br>
-
-            <div>
-              <span class="prompt">$</span>
-              git push origin main
-            </div>
-
-            <div>
-              <span class="ok">✓</span>
-              GitHub Actions workflow triggered
-            </div>
-
-            <div>
-              <span class="ok">✓</span>
-              Build → Docker → EKS
-            </div>
-
-            <div class="typing">
-              ▌
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <div class="floating-card card-1">
-
-          <span>☁️</span>
-
-          <b>AWS EKS</b>
-
-          <small>Cloud deployment</small>
-
-        </div>
-
-
-        <div class="floating-card card-2">
-
-          <span>📊</span>
-
-          <b>Grafana</b>
-
-          <small>Live monitoring</small>
-
-        </div>
-
-
-        <div class="grid-lines"></div>
-
-      </div>
-
-    </section>
-
-
-
-    <!-- ================= ABOUT ================= -->
-
-    <section
-      id="about"
-      class="section reveal"
-    >
-
-      <div class="section-label">
-        01 / ABOUT ME
-      </div>
-
-
-      <div class="two-col">
-
-        <div>
-
-          <h2>
-
-            From learning DevOps
-
-            <br>
-
-            <span class="dim">
-              to building it.
-            </span>
-
-          </h2>
-
-        </div>
-
-
-        <div>
-
-          <p class="big-copy">
-
-            I'm a
-            <strong>
-              B.Tech Computer Science &amp; Engineering
-            </strong>
-
-            graduate from
-            Dhanalakshmi Srinivasan University,
-            Trichy, graduating in 2026.
-
-          </p>
-
-
-          <p>
-
-            My DevOps journey is focused on practical,
-            hands-on learning through real projects involving
-            AWS, Docker, Kubernetes, CI/CD and monitoring.
-
-            I build and troubleshoot my projects independently,
-            using <strong>ChatGPT as a learning and
-            problem-solving assistant</strong> while
-            implementing and validating the work myself.
-
-          </p>
-
-
-          <div class="quote-line">
-
-            “Build it. Break it. Understand it. Improve it.”
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-
-    <!-- ================= TECH STACK ================= -->
-
-    <section
-      id="stack"
-      class="section reveal"
-    >
-
-      <div class="section-label">
-        02 / TECH STACK
-      </div>
-
-
-      <div class="section-head">
-
-        <h2>
-          Tools I've worked with.
-        </h2>
-
-        <p>
-          Practical exposure so far —
-          continuously learning deeper.
-        </p>
-
-      </div>
-
-
-      <div class="stack-grid">
-
-
-        <div class="stack-card">
-
-          <span>☁</span>
-
-          <b>AWS</b>
-
-          <small>
-            EKS · ECR · EBS · EFS · IAM
-          </small>
-
-        </div>
-
-
-        <div class="stack-card">
-
-          <span>◈</span>
-
-          <b>Docker</b>
-
-          <small>
-            Images · Containers · Registries
-          </small>
-
-        </div>
-
-
-        <div class="stack-card">
-
-          <span>⎈</span>
-
-          <b>Kubernetes</b>
-
-          <small>
-            Deployments · Services · PVCs
-          </small>
-
-        </div>
-
-
-        <div class="stack-card">
-
-          <span>J</span>
-
-          <b>Jenkins</b>
-
-          <small>
-            CI/CD practice
-          </small>
-
-        </div>
-
-
-        <div class="stack-card">
-
-          <span>◉</span>
-
-          <b>GitHub Actions</b>
-
-          <small>
-            Build · Deploy · Automation
-          </small>
-
-        </div>
-
-
-        <div class="stack-card">
-
-          <span>TF</span>
-
-          <b>Terraform</b>
-
-          <small>
-            IaC fundamentals
-          </small>
-
-        </div>
-
-
-        <div class="stack-card">
-
-          <span>$_</span>
-
-          <b>Linux</b>
-
-          <small>
-            CLI · troubleshooting
-          </small>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-
-    <!-- ================= PROJECTS ================= -->
-
-    <section
-      id="projects"
-      class="section projects-section reveal"
-    >
-
-      <div class="section-label">
-        03 / FEATURED PROJECTS
-      </div>
-
-
-      <div class="section-head">
-
-        <h2>
-
-          Click a project.
-
-          <br>
-
-          <span class="dim">
-            See the engineering behind it.
-          </span>
-
-        </h2>
-
-
-        <p>
-          Project details open dynamically on this page.
-        </p>
-
-      </div>
-
-
-      <div class="project-grid">
-
-
-        <!-- ERPNext -->
-
-        <article
-          class="project-card featured"
-          data-project="erpnext"
-        >
-
-          <div class="project-number">
-            01
-          </div>
-
-
-          <div class="project-icon">
-            ☁️
-          </div>
-
-
-          <div class="project-content">
-
-            <div class="project-tags">
-
-              <span>AWS EKS</span>
-
-              <span>Kubernetes</span>
-
-              <span>ERPNext</span>
-
-            </div>
-
-
-            <h3>
-              ERPNext on AWS EKS
-            </h3>
-
-
-            <p>
-
-              Containerized ERPNext/Frappe deployment
-              with MariaDB, Redis, persistent storage,
-              AWS LoadBalancer and Kubernetes monitoring.
-
-            </p>
-
-
-            <button
-              class="text-btn"
-              type="button"
-            >
-
-              View architecture &amp; process
-
-              <span>→</span>
-
-            </button>
-
-          </div>
-
-        </article>
-
-
-
-        <!-- E-commerce -->
-
-        <article
-          class="project-card"
-          data-project="ecommerce"
-        >
-
-          <div class="project-number">
-            02
-          </div>
-
-
-          <div class="project-icon">
-            🛍️
-          </div>
-
-
-          <div class="project-content">
-
-            <div class="project-tags">
-
-              <span>AWS EKS</span>
-
-              <span>Docker</span>
-
-              <span>GitHub Actions</span>
-
-            </div>
-
-
-            <h3>
-              Clothes E-Commerce on AWS EKS
-            </h3>
-
-
-            <p>
-
-              Dockerized e-commerce application deployed
-              to AWS EKS with ECR, MySQL, EBS-backed
-              persistence and CI/CD.
-
-            </p>
-
-
-            <button
-              class="text-btn"
-              type="button"
-            >
-
-              View architecture &amp; challenges
-
-              <span>→</span>
-
-            </button>
-
-          </div>
-
-        </article>
-
-
-      </div>
-
-
-      <div
-        id="project-detail"
-        class="project-detail"
-      ></div>
-
-    </section>
-
-
-
-    <!-- ================= CLOUD ARCHITECTURE ================= -->
-
-    <section
-      id="architecture"
-      class="section reveal"
-    >
-
-      <div class="section-label">
-        04 / CLOUD ARCHITECTURE
-      </div>
-
-
-      <div class="arch-wrap glass">
-
-
-        <div class="arch-flow">
-
-
-          <div class="arch-node">
-
-            GitHub
-
-            <br>
-
-            <small>
-              Source / CI/CD
-            </small>
-
-          </div>
-
-
-          <span>→</span>
-
-
-          <div class="arch-node active">
-
-            AWS EKS
-
-            <br>
-
-            <small>
-              Kubernetes
-            </small>
-
-          </div>
-
-
-          <span>→</span>
-
-
-          <div class="arch-node">
-
-            Load Balancer
-
-            <br>
-
-            <small>
-              Public access
-            </small>
-
-          </div>
-
-
-        </div>
-
-
-        <div class="arch-lower">
-
-          <div class="arch-node">
-            ERPNext Frontend
-          </div>
-
-          <div class="arch-node">
-            Backend ×2
-          </div>
-
-          <div class="arch-node">
-            MariaDB
-          </div>
-
-          <div class="arch-node">
-            Redis
-          </div>
-
-          <div class="arch-node">
-            EFS / PVC
-          </div>
-
-        </div>
-
-
-        <div class="arch-caption">
-
-          EKS hosts the application workloads,
-          with LoadBalancer-based access,
-          MariaDB and Redis supporting the application,
-          and persistent storage for required data.
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-
-    <!-- ================= MONITORING ================= -->
-
-    <section
-      id="monitoring"
-      class="section reveal"
-    >
-
-      <div class="section-label">
-        05 / MONITORING
-      </div>
-
-
-      <div class="monitor-grid">
-
-
-        <div>
-
-          <h2>
-            Observe before you guess.
-          </h2>
-
-
-          <p>
-
-            Prometheus collects metrics while Grafana
-            turns them into dashboards. Alertmanager,
-            Node Exporter and kube-state-metrics support
-            the monitoring stack.
-
-          </p>
-
-
-          <div class="monitor-tags">
-
-            <span>Prometheus</span>
-
-            <span>Grafana</span>
-
-            <span>Alertmanager</span>
-
-            <span>Node Exporter</span>
-
-            <span>kube-state-metrics</span>
-
-          </div>
-
-        </div>
-
-
-
-        <div class="mini-dashboard glass">
-
-
-          <div class="dash-top">
-
-            <span>
-              ERPNEXT / KUBERNETES
-            </span>
-
-            <b>
-              LIVE
-            </b>
-
-          </div>
-
-
-          <div class="metrics">
-
-
-            <div>
-
-              <small>CPU</small>
-
-              <strong>10.0%</strong>
-
-              <div class="bar">
-                <i style="width:28%"></i>
-              </div>
-
-            </div>
-
-
-            <div>
-
-              <small>MEMORY</small>
-
-              <strong>47.6%</strong>
-
-              <div class="bar">
-                <i style="width:62%"></i>
-              </div>
-
-            </div>
-
-
-            <div>
-
-              <small>PODS</small>
-
-              <strong>Running</strong>
-
-              <div class="bar">
-                <i style="width:84%"></i>
-              </div>
-
-            </div>
-
-
-          </div>
-
-
-          <div class="spark">
-
-            <i></i>
-            <i></i>
-            <i></i>
-            <i></i>
-            <i></i>
-            <i></i>
-            <i></i>
-            <i></i>
-            <i></i>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-
-    <!-- ================= CI/CD ================= -->
-
-    <section
-      id="cicd"
-      class="section reveal"
-    >
-
-      <div class="section-label">
-        06 / CI/CD
-      </div>
-
-
-      <div class="pipeline">
-
-
-        <div class="pipe-step">
-
-          <span>01</span>
-
-          <b>Code</b>
-
-          <small>
-            GitHub
-          </small>
-
-        </div>
-
-
-        <div class="pipe-line"></div>
-
-
-        <div class="pipe-step">
-
-          <span>02</span>
-
-          <b>Build</b>
-
-          <small>
-            GitHub Actions / Jenkins
-          </small>
-
-        </div>
-
-
-        <div class="pipe-line"></div>
-
-
-        <div class="pipe-step">
-
-          <span>03</span>
-
-          <b>Containerize</b>
-
-          <small>
-            Docker
-          </small>
-
-        </div>
-
-
-        <div class="pipe-line"></div>
-
-
-        <div class="pipe-step">
-
-          <span>04</span>
-
-          <b>Deploy</b>
-
-          <small>
-            ECR → EKS
-          </small>
-
-        </div>
-
-
-        <div class="pipe-line"></div>
-
-
-        <div class="pipe-step">
-
-          <span>05</span>
-
-          <b>Monitor</b>
-
-          <small>
-            Prometheus → Grafana
-          </small>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-
-    <!-- ================= EXPERIENCE ================= -->
-
-    <section
-      id="experience"
-      class="section reveal"
-    >
-
-      <div class="section-label">
-        07 / EXPERIENCE
-      </div>
-
-
-      <div class="timeline">
-
-
-        <div class="timeline-item">
-
-          <div class="time-dot"></div>
-
-
-          <div class="time-date">
-            SEP 2025 — NOV 2025
-          </div>
-
-
-          <h3>
-            DevOps Intern · Elevate Labs
-          </h3>
-
-
-          <p>
-
-            Worked with AWS, Docker, Jenkins,
-            GitHub, Linux and Terraform fundamentals.
-            Practised CI/CD pipeline setup,
-            containerization, cloud deployments
-            and Infrastructure as Code.
-
-            Recognised as a
-            <strong>Best Performer</strong>.
-
-          </p>
-
-
-          <div class="chip-row">
-
-            <span>AWS</span>
-            <span>Docker</span>
-            <span>Jenkins</span>
-            <span>GitHub</span>
-            <span>Linux</span>
-            <span>Terraform</span>
-
-          </div>
-
-        </div>
-
-
-
-        <div class="timeline-item">
-
-          <div class="time-dot"></div>
-
-
-          <div class="time-date">
-            2026
-          </div>
-
-
-          <h3>
-            Independent DevOps Projects
-          </h3>
-
-
-          <p>
-
-            Built and troubleshot the ERPNext-on-EKS
-            and E-commerce-on-EKS projects independently,
-            using ChatGPT as a learning assistant while
-            implementing and validating the work hands-on.
-
-          </p>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-
-    <!-- ================= EDUCATION ================= -->
-
-    <section
-      id="education"
-      class="section reveal"
-    >
-
-      <div class="section-label">
-        08 / EDUCATION &amp; CERTIFICATION
-      </div>
-
-
-      <div class="edu-grid">
-
-
-        <div class="info-card">
-
-          <span class="info-icon">
-            🎓
-          </span>
-
-          <small>
-            EDUCATION
-          </small>
-
-          <h3>
-            B.Tech — Computer Science &amp; Engineering
-          </h3>
-
-          <p>
-            Dhanalakshmi Srinivasan University, Trichy
-          </p>
-
-          <b>
-            2026 Graduate
-          </b>
-
-        </div>
-
-
-
-        <div class="info-card">
-
-          <span class="info-icon">
-            📜
-          </span>
-
-          <small>
-            CERTIFICATION
-          </small>
-
-          <h3>
-            DevOps Internship Certificate
-          </h3>
-
-          <p>
-            Elevate Labs
-          </p>
-
-          <b>
-            Completed Nov 2025
-          </b>
-
-        </div>
-
-
-      </div>
-
-    </section>
-
-
-
-    <!-- ================= PROJECT PROOF ================= -->
-
-    <section
-      id="proof"
-      class="section reveal"
-    >
-
-      <div class="section-label">
-        09 / PROJECT PROOF
-      </div>
-
-
-      <div class="proof-intro">
-
-        <h2>
-          Real screens. Real deployments.
-        </h2>
-
-        <p>
-          Selected screenshots from the projects above.
-        </p>
-
-      </div>
-
-
-      <div class="gallery">
-
-
-        <!-- ERPNext -->
-
-        <div class="gallery-project">
-
-          <h3>
-            ERPNext on AWS EKS
-          </h3>
-
-
-          <div class="gallery-grid erp-gallery">
-
-            <img
-              src="assets/erpnext/proof-1.png"
-              alt="ERPNext project proof"
-              loading="lazy"
-            >
-
-            <img
-              src="assets/erpnext/proof-2.png"
-              alt="ERPNext deployment proof"
-              loading="lazy"
-            >
-
-            <img
-              src="assets/erpnext/proof-3.png"
-              alt="ERPNext infrastructure proof"
-              loading="lazy"
-            >
-
-            <img
-              src="assets/erpnext/proof-4.png"
-              alt="ERPNext monitoring proof"
-              loading="lazy"
-            >
-
-          </div>
-
-        </div>
-
-
-
-        <!-- E-commerce -->
-
-        <div class="gallery-project">
-
-          <h3>
-            Clothes E-Commerce on AWS EKS
-          </h3>
-
-
-          <div class="gallery-grid">
-
-
-            <img
-              src="assets/ecommerce/live-store.png"
-              alt="Live e-commerce application"
-              loading="lazy"
-            >
-
-
-            <img
-              src="assets/ecommerce/eks-cluster.png"
-              alt="AWS EKS cluster"
-              loading="lazy"
-            >
-
-
-            <img
-              src="assets/ecommerce/github-actions.png"
-              alt="GitHub Actions deployment workflow"
-              loading="lazy"
-            >
-
-
-            <img
-              src="assets/ecommerce/grafana-node.png"
-              alt="Grafana monitoring dashboard"
-              loading="lazy"
-            >
-
-
-            <img
-              src="assets/ecommerce/cloudshell.png"
-              alt="AWS CloudShell Kubernetes verification"
-              loading="lazy"
-            >
-
-
-          </div>
-
-        </div>
-
-
-      </div>
-
-    </section>
-
-
-
-    <!-- ================= CONTACT ================= -->
-
-    <section
-      id="contact"
-      class="section contact-section reveal"
-    >
-
-      <div class="section-label">
-        10 / CONTACT
-      </div>
-
-
-      <div class="contact-grid">
-
-
-        <div>
-
-          <h2>
-
-            Have an opportunity
-
-            <br>
-
-            <span class="gradient-text">
-              or a question?
-            </span>
-
-          </h2>
-
-
-          <p>
-
-            Send me a message.
-
-            The form is connected to a Node.js backend
-            and stores submissions on the server.
-
-          </p>
-
-
-          <div class="contact-links">
-
-
-            <a
-              href="https://wa.me/918639183884"
-              target="_blank"
-              rel="noreferrer"
-            >
-
-              <span>
-                WhatsApp
-              </span>
-
-              <b>
-                +91 8639183884 ↗
-              </b>
-
-            </a>
-
-
-            <a href="mailto:vvsimha2005@gmail.com">
-
-              <span>
-                Email
-              </span>
-
-              <b>
-                vvsimha2005@gmail.com ↗
-              </b>
-
-            </a>
-
-
-            <a
-              href="https://github.com/vijayreddy8"
-              target="_blank"
-              rel="noreferrer"
-            >
-
-              <span>
-                GitHub
-              </span>
-
-              <b>
-                github.com/vijayreddy8 ↗
-              </b>
-
-            </a>
-
-
-            <a
-              href="https://www.linkedin.com/in/vijay-simha-reddy-vanipenta-650249341/"
-              target="_blank"
-              rel="noreferrer"
-            >
-
-              <span>
-                LinkedIn
-              </span>
-
-              <b>
-                Connect on LinkedIn ↗
-              </b>
-
-            </a>
-
-
-          </div>
-
-        </div>
-
-
-
-        <!-- CONTACT FORM -->
-
-        <form
-          id="contact-form"
-          class="contact-form glass"
-        >
-
-          <label>
-
-            Name
-
-            <input
-              name="name"
-              required
-              maxlength="80"
-              placeholder="Your name"
-            >
-
-          </label>
-
-
-          <label>
-
-            Email
-
-            <input
-              name="email"
-              type="email"
-              required
-              maxlength="160"
-              placeholder="you@example.com"
-            >
-
-          </label>
-
-
-          <label>
-
-            Message
-
-            <textarea
-              name="message"
-              required
-              maxlength="3000"
-              rows="6"
-              placeholder="Tell me what you're working on..."
-            ></textarea>
-
-          </label>
-
-
-          <button
-            class="btn primary"
-            type="submit"
-          >
-
-            Send message
-
-            <span>↗</span>
-
-          </button>
-
-
-          <p
-            id="form-status"
-            class="form-status"
-            role="status"
-          ></p>
-
-        </form>
-
-      </div>
-
-    </section>
-
-  </main>
-
-
-
-  <!-- ================= FOOTER ================= -->
-
-  <footer>
-
-    <div>
-      © 2026 Vijay Simha Reddy
+      <ul class="hero-meta">
+        <li><span>📍</span> India</li>
+        <li><span>🎓</span> B.Tech CSE · 2026</li>
+        <li><span>⚡</span> DevOps & Cloud</li>
+      </ul>
     </div>
 
-    <div>
-      Built with curiosity · deployed with DevOps
+    <div class="hero-visual">
+      <div class="term tilt" data-tilt="8">
+        <div class="term-bar"><i></i><i></i><i></i><span>~/vijay/devops — zsh</span></div>
+        <div class="term-body" id="termBody"></div>
+      </div>
+      <div class="float-card fc1"><span class="fc-ico">☁️</span><div><b>AWS EKS</b><small>Cloud deployment</small></div></div>
+      <div class="float-card fc2"><span class="fc-ico">📊</span><div><b>Grafana</b><small>Live monitoring</small></div></div>
+      <div class="float-card fc3"><span class="fc-ico">🐳</span><div><b>Docker</b><small>Containers</small></div></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span></span></div>
+</section>
+
+<!-- MARQUEE -->
+<section class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>AWS</span><i>✦</i><span>Kubernetes</span><i>✦</i><span>Docker</span><i>✦</i><span>Jenkins</span><i>✦</i><span>GitHub Actions</span><i>✦</i><span>Terraform</span><i>✦</i><span>Prometheus</span><i>✦</i><span>Grafana</span><i>✦</i><span>Linux</span><i>✦</i>
+    <span>AWS</span><i>✦</i><span>Kubernetes</span><i>✦</i><span>Docker</span><i>✦</i><span>Jenkins</span><i>✦</i><span>GitHub Actions</span><i>✦</i><span>Terraform</span><i>✦</i><span>Prometheus</span><i>✦</i><span>Grafana</span><i>✦</i><span>Linux</span><i>✦</i>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="eyebrow"><b>01</b> / About me</div>
+    <div class="about-grid">
+      <div>
+        <p class="scrub" id="scrub">I'm a B.Tech Computer Science & Engineering graduate from Dhanalakshmi Srinivasan University, Trichy, graduating in 2026. My DevOps journey is hands-on — real projects with AWS, Docker, Kubernetes, CI/CD and monitoring. I build and troubleshoot independently, using ChatGPT as a learning and problem-solving assistant while implementing and validating every piece myself.</p>
+        <blockquote class="quote"><span>“</span>Build it. Break it. Understand it. Improve it.</blockquote>
+      </div>
+      <aside class="about-card tilt" data-tilt="6">
+        <div class="avatar"><span>VS</span><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56"/></svg></div>
+        <h3>Vijay Simha Reddy</h3>
+        <p>DevOps & Cloud Engineer</p>
+        <dl>
+          <div><dt>Education</dt><dd>B.Tech CSE · 2026</dd></div>
+          <div><dt>University</dt><dd>Dhanalakshmi Srinivasan Univ.</dd></div>
+          <div><dt>Internship</dt><dd>Elevate Labs · Best Performer</dd></div>
+          <div><dt>Focus</dt><dd>AWS · K8s · CI/CD</dd></div>
+        </dl>
+        <div class="counters">
+          <div><b data-count="2">0</b><small>EKS projects</small></div>
+          <div><b data-count="7">0</b><small>core tools</small></div>
+          <div><b data-count="9">0</b><small>proof shots</small></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="sec" id="stack">
+  <div class="wrap">
+    <div class="eyebrow"><b>02</b> / Tech stack</div>
+    <h2 class="h2">Tools I've worked with.</h2>
+    <p class="lead">Practical exposure so far — continuously learning deeper.</p>
+    <div class="bento" id="bento">
+      <article class="cell c-lg flip"><span class="ico">☁</span><h3>AWS</h3><p>EKS · ECR · EBS · EFS · IAM</p><div class="bar"><i style="--w:82%"></i></div></article>
+      <article class="cell flip"><span class="ico">◈</span><h3>Docker</h3><p>Images · Containers · Registries</p><div class="bar"><i style="--w:85%"></i></div></article>
+      <article class="cell flip"><span class="ico">⎈</span><h3>Kubernetes</h3><p>Deployments · Services · PVCs</p><div class="bar"><i style="--w:80%"></i></div></article>
+      <article class="cell flip"><span class="ico">J</span><h3>Jenkins</h3><p>CI/CD practice</p><div class="bar"><i style="--w:65%"></i></div></article>
+      <article class="cell flip"><span class="ico">◉</span><h3>GitHub Actions</h3><p>Build · Deploy · Automation</p><div class="bar"><i style="--w:78%"></i></div></article>
+      <article class="cell flip"><span class="ico">TF</span><h3>Terraform</h3><p>IaC fundamentals</p><div class="bar"><i style="--w:60%"></i></div></article>
+      <article class="cell c-lg flip"><span class="ico">$_</span><h3>Linux</h3><p>CLI · troubleshooting · shell</p><div class="bar"><i style="--w:80%"></i></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="eyebrow"><b>03</b> / Featured projects</div>
+    <h2 class="h2">Click a project.<br><span class="grad">See the engineering behind it.</span></h2>
+    <div class="projects">
+      <article class="proj tilt" data-tilt="5" data-project="erpnext" tabindex="0" role="button">
+        <div class="proj-glow"></div>
+        <span class="proj-num">01</span>
+        <div class="proj-tags"><span>AWS EKS</span><span>Kubernetes</span><span>ERPNext</span></div>
+        <h3>ERPNext on AWS EKS</h3>
+        <p>Containerized ERPNext/Frappe deployment with MariaDB, Redis, persistent storage, AWS LoadBalancer and Kubernetes monitoring.</p>
+        <div class="mini-flow"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="proj-link">View architecture & process <svg viewBox="0 0 24 24"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span>
+      </article>
+      <article class="proj tilt" data-tilt="5" data-project="ecommerce" tabindex="0" role="button">
+        <div class="proj-glow"></div>
+        <span class="proj-num">02</span>
+        <div class="proj-tags"><span>AWS EKS</span><span>Docker</span><span>GitHub Actions</span></div>
+        <h3>Clothes E-Commerce on AWS EKS</h3>
+        <p>Dockerized e-commerce application deployed to AWS EKS with ECR, MySQL, EBS-backed persistence and CI/CD.</p>
+        <div class="mini-flow"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="proj-link">View architecture & challenges <svg viewBox="0 0 24 24"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE + MONITORING -->
+<section class="sec" id="architecture">
+  <div class="wrap">
+    <div class="eyebrow"><b>04</b> / Cloud architecture</div>
+    <h2 class="h2">From a git push<br><span class="grad">to a live cluster.</span></h2>
+    <div class="arch-card">
+      <svg viewBox="0 0 980 360" class="arch" id="archSvg" role="img" aria-label="Architecture: GitHub to AWS EKS to Load Balancer to ERPNext workloads">
+        <defs>
+          <linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="980" y2="0"><stop offset="0" stop-color="#34e5b0"/><stop offset="1" stop-color="#7c5cff"/></linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <g class="paths" fill="none" stroke="url(#g1)" stroke-width="1.6" stroke-dasharray="4 7">
+          <path id="p1" d="M170 180 H300"/>
+          <path id="p2" d="M470 180 H590"/>
+          <path id="p3" d="M590 180 C650 180 660 70 740 70"/>
+          <path id="p4" d="M590 180 C650 180 660 140 740 140"/>
+          <path id="p5" d="M590 180 C650 180 660 220 740 220"/>
+          <path id="p6" d="M590 180 C650 180 660 290 740 290"/>
+        </g>
+        <g class="node n-a"><rect x="30" y="140" width="140" height="80" rx="16"/><text x="100" y="176">GitHub</text><text x="100" y="198" class="sub">Source / CI/CD</text></g>
+        <g class="node n-b"><rect x="300" y="125" width="170" height="110" rx="18"/><text x="385" y="172">AWS EKS</text><text x="385" y="196" class="sub">Kubernetes</text></g>
+        <g class="node n-c"><rect x="590" y="150" width="0" height="0"/><circle cx="590" cy="180" r="9" fill="#34e5b0" filter="url(#glow)"/><text x="590" y="148" class="sub">Load Balancer</text></g>
+        <g class="node n-d"><rect x="740" y="45" width="210" height="50" rx="12"/><text x="845" y="76">ERPNext Frontend</text></g>
+        <g class="node n-d"><rect x="740" y="115" width="210" height="50" rx="12"/><text x="845" y="146">Backend ×2</text></g>
+        <g class="node n-d"><rect x="740" y="195" width="210" height="50" rx="12"/><text x="845" y="226">MariaDB · Redis</text></g>
+        <g class="node n-d"><rect x="740" y="265" width="210" height="50" rx="12"/><text x="845" y="296">EFS / PVC</text></g>
+        <circle r="4.5" fill="#fff" filter="url(#glow)"><animateMotion dur="2.4s" repeatCount="indefinite" path="M170 180 H300"/></circle>
+        <circle r="4.5" fill="#fff" filter="url(#glow)"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M470 180 H590"/></circle>
+        <circle r="4" fill="#34e5b0" filter="url(#glow)"><animateMotion dur="2.6s" begin="1.2s" repeatCount="indefinite" path="M590 180 C650 180 660 70 740 70"/></circle>
+        <circle r="4" fill="#7c5cff" filter="url(#glow)"><animateMotion dur="2.6s" begin="1.5s" repeatCount="indefinite" path="M590 180 C650 180 660 140 740 140"/></circle>
+        <circle r="4" fill="#34e5b0" filter="url(#glow)"><animateMotion dur="2.6s" begin="1.8s" repeatCount="indefinite" path="M590 180 C650 180 660 220 740 220"/></circle>
+        <circle r="4" fill="#7c5cff" filter="url(#glow)"><animateMotion dur="2.6s" begin="2.1s" repeatCount="indefinite" path="M590 180 C650 180 660 290 740 290"/></circle>
+      </svg>
+      <p class="arch-note">EKS hosts the application workloads, with LoadBalancer-based access, MariaDB and Redis supporting the application, and persistent storage for required data.</p>
     </div>
 
-  </footer>
+    <div class="mon">
+      <div class="mon-copy">
+        <div class="eyebrow"><b>05</b> / Monitoring</div>
+        <h2 class="h3">Observe before you guess.</h2>
+        <p class="lead">Prometheus collects metrics while Grafana turns them into dashboards. Alertmanager, Node Exporter and kube-state-metrics support the monitoring stack.</p>
+        <div class="chips"><span>Prometheus</span><span>Grafana</span><span>Alertmanager</span><span>Node Exporter</span><span>kube-state-metrics</span></div>
+      </div>
+      <div class="mon-card">
+        <div class="mon-head"><span>ERPNEXT / KUBERNETES</span><em><i></i>SNAPSHOT</em></div>
+        <div class="gauges">
+          <div class="gauge" data-v="10.0"><svg viewBox="0 0 120 120"><circle class="g-bg" cx="60" cy="60" r="50"/><circle class="g-fg" cx="60" cy="60" r="50"/></svg><b>0<small>%</small></b><span>CPU</span></div>
+          <div class="gauge" data-v="47.6"><svg viewBox="0 0 120 120"><circle class="g-bg" cx="60" cy="60" r="50"/><circle class="g-fg alt" cx="60" cy="60" r="50"/></svg><b>0<small>%</small></b><span>MEMORY</span></div>
+          <div class="gauge pods"><div class="pod-ok">Running</div><span>PODS</span></div>
+        </div>
+        <canvas id="spark" height="90"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
 
+<!-- PIPELINE -->
+<section class="sec" id="pipeline">
+  <div class="wrap">
+    <div class="eyebrow"><b>06</b> / CI/CD</div>
+    <h2 class="h2">Commit to cluster, <span class="grad">automated.</span></h2>
+    <ol class="steps" id="steps">
+      <li><span class="n">01</span><h4>Code</h4><p>GitHub</p></li>
+      <li><span class="n">02</span><h4>Build</h4><p>GitHub Actions / Jenkins</p></li>
+      <li><span class="n">03</span><h4>Containerize</h4><p>Docker</p></li>
+      <li><span class="n">04</span><h4>Deploy</h4><p>ECR → EKS</p></li>
+      <li><span class="n">05</span><h4>Monitor</h4><p>Prometheus → Grafana</p></li>
+    </ol>
+  </div>
+</section>
 
+<!-- EXPERIENCE -->
+<section class="sec" id="experience">
+  <div class="wrap">
+    <div class="eyebrow"><b>07</b> / Experience</div>
+    <h2 class="h2">Where I've put the work in.</h2>
+    <div class="timeline" id="timeline">
+      <div class="tl-line"><i></i></div>
+      <article class="tl-item">
+        <span class="tl-dot"></span>
+        <time>SEP 2025 — NOV 2025</time>
+        <h3>DevOps Intern · <span class="grad">Elevate Labs</span></h3>
+        <p>Worked with AWS, Docker, Jenkins, GitHub, Linux and Terraform fundamentals. Practised CI/CD pipeline setup, containerization, cloud deployments and Infrastructure as Code.</p>
+        <div class="badge">★ Recognised as Best Performer</div>
+        <div class="chips"><span>AWS</span><span>Docker</span><span>Jenkins</span><span>GitHub</span><span>Linux</span><span>Terraform</span></div>
+      </article>
+      <article class="tl-item">
+        <span class="tl-dot"></span>
+        <time>2026</time>
+        <h3>Independent DevOps Projects</h3>
+        <p>Built and troubleshot the ERPNext-on-EKS and E-commerce-on-EKS projects independently, using ChatGPT as a learning assistant while implementing and validating the work hands-on.</p>
+        <div class="chips"><span>AWS EKS</span><span>Kubernetes</span><span>GitHub Actions</span><span>Prometheus</span></div>
+      </article>
+    </div>
 
-  <!-- ================= JAVASCRIPT ================= -->
+    <div class="edu">
+      <div class="edu-card"><span>🎓</span><small>EDUCATION</small><h4>B.Tech — Computer Science & Engineering</h4><p>Dhanalakshmi Srinivasan University, Trichy</p><em>2026 Graduate</em></div>
+      <div class="edu-card"><span>📜</span><small>CERTIFICATION</small><h4>DevOps Internship Certificate</h4><p>Elevate Labs</p><em>Completed Nov 2025</em></div>
+    </div>
+  </div>
+</section>
 
-  <script src="script.js"></script>
+<!-- PROOF -->
+<section class="sec" id="proof">
+  <div class="wrap">
+    <div class="eyebrow"><b>08</b> / Project proof</div>
+    <h2 class="h2">Real screens. <span class="grad">Real deployments.</span></h2>
+    <p class="lead">Selected screenshots — drag to explore, click to enlarge.</p>
+  </div>
+  <div class="rail-label wrap">ERPNext on AWS EKS</div>
+  <div class="rail" data-rail>
+    <img src="assets/erpnext/proof-1.png" alt="ERPNext on EKS proof 1" loading="lazy">
+    <img src="assets/erpnext/proof-2.png" alt="ERPNext on EKS proof 2" loading="lazy">
+    <img src="assets/erpnext/proof-3.png" alt="ERPNext on EKS proof 3" loading="lazy">
+    <img src="assets/erpnext/proof-4.png" alt="ERPNext on EKS proof 4" loading="lazy">
+  </div>
+  <div class="rail-label wrap">Clothes E-Commerce on AWS EKS</div>
+  <div class="rail rev" data-rail>
+    <img src="assets/ecommerce/live-store.png" alt="Live store" loading="lazy">
+    <img src="assets/ecommerce/eks-cluster.png" alt="EKS cluster" loading="lazy">
+    <img src="assets/ecommerce/github-actions.png" alt="GitHub Actions" loading="lazy">
+    <img src="assets/ecommerce/grafana-node.png" alt="Grafana node dashboard" loading="lazy">
+    <img src="assets/ecommerce/cloudshell.png" alt="CloudShell" loading="lazy">
+  </div>
+</section>
 
+<!-- CONTACT -->
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow"><b>09</b> / Contact</div>
+    <h2 class="h2 big">Have an opportunity<br><span class="grad">or a question?</span></h2>
+    <div class="contact-grid">
+      <div class="links">
+        <a class="link-card" href="https://wa.me/918639183884" target="_blank" rel="noopener"><span>WhatsApp</span><b>+91 8639183884</b><i>↗</i></a>
+        <a class="link-card" href="mailto:vvsimha2005@gmail.com"><span>Email</span><b>vvsimha2005@gmail.com</b><i>↗</i></a>
+        <a class="link-card" href="https://github.com/vijayreddy8" target="_blank" rel="noopener"><span>GitHub</span><b>github.com/vijayreddy8</b><i>↗</i></a>
+        <a class="link-card" href="https://www.linkedin.com/in/vijay-simha-reddy-vanipenta-650249341/" target="_blank" rel="noopener"><span>LinkedIn</span><b>Vijay Simha Reddy</b><i>↗</i></a>
+      </div>
+      <form class="form" id="contactForm" novalidate>
+        <label><span>Name</span><input name="name" required maxlength="80" autocomplete="name"></label>
+        <label><span>Email</span><input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+        <label><span>Message</span><textarea name="message" rows="5" required maxlength="3000"></textarea></label>
+        <button class="btn btn-primary magnetic" type="submit"><span>Send message</span><svg viewBox="0 0 24 24"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></button>
+        <p class="status" id="formStatus" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><span>© 2026 Vijay Simha Reddy</span><span>Built with curiosity · deployed with DevOps</span></div>
+</footer>
+
+<div class="modal" id="modal" aria-hidden="true"><div class="modal-bg"></div><div class="modal-panel" id="modalPanel"></div></div>
+<div class="lightbox" id="lightbox"><button aria-label="Close">×</button><img alt=""></div>
+
+<script src="script.js"></script>
 </body>
 </html>
